@@ -1,0 +1,31 @@
+{
+  "_note": "字段字典、推断表与待确认项模板（示例不冒充正式案例结果）。result.json 按此结构产出。",
+  "inference_example": {
+    "item": "三组平行设计",
+    "inferred": "三组平行、组间对照、主要结局为某指标",
+    "basis": "结果描述第 2 段：A 组、B 组与对照组比较",
+    "needs_confirmation": true
+  },
+  "unconfirmed_example": {
+    "item": "处理剂量与给药时长",
+    "reason": "结果描述未给出",
+    "suggested_source": "请作者补充实验记录或补充材料"
+  },
+  "statistical_test_example": {
+    "test": "单因素方差分析（ANOVA）",
+    "comparison": "三组均值比较",
+    "evidence": "结果描述：三组间差异检验"
+  },
+  "result_fields": {
+    "case_id": "<from /input/case.json>",
+    "status": "success | partial | failed",
+    "output_contract": {},
+    "methods_section": "<方法段正文：实验设计、统计方法、伦理声明三小节>",
+    "inference_map": [{"item": "", "inferred": "", "basis": "", "needs_confirmation": true}],
+    "unconfirmed": [{"item": "", "reason": "", "suggested_source": ""}],
+    "statistical_tests": [{"test": "", "comparison": "", "evidence": ""}],
+    "sources": [],
+    "uncertainty": [],
+    "change_log": []
+  }
+}
