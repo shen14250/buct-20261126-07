@@ -48,6 +48,8 @@ description: "Reverse-engineer a paper-ready Methods section from a results desc
 
 ### 第 7 步 输出结构化结果
 
+status 由校验结果决定，不由乐观决定：三部分齐全且每条推断有结果依据时为 success；有缺口但已给出通用框架与 [[待确认]] 时为 partial；找不到结果描述或无法形成任何方法时为 failed。
+
 写 /app/output/result.json，必须是合法 JSON，必含：
 
 - case_id、status（success/partial/failed）、output_contract 中每个字段。
@@ -55,11 +57,12 @@ description: "Reverse-engineer a paper-ready Methods section from a results desc
 - inference_map：每项推断（item、inferred、basis（结果来源位置）、needs_confirmation）。
 - unconfirmed：待作者确认的参数或信息（item、reason、suggested_source）。
 - statistical_tests：结果中出现的检验及其对应比较（test、comparison、evidence）。
+- verification：实际执行的检查逐条记录（check、status：pass/fail、note）。
 - sources（实际材料路径）、uncertainty、change_log。
 
 ## 自检清单
 
-核对：实验设计、统计方法、伦理声明三部分是否齐全；每条推断是否有结果依据；结果看不到的参数是否标 [[待确认]] 而非编造；统计方法能否解释所报的 2 种检验；正文是否重复了结果数字或 p 值；result.json 是否合法 JSON 且含 output_contract 全字段与 case_id。
+核对并逐条写入 result.json 的 verification：实验设计、统计方法、伦理声明三部分是否齐全；每条推断是否有结果依据；结果看不到的参数是否标 [[待确认]] 而非编造；统计方法能否解释所报的 2 种检验；正文是否重复了结果数字或 p 值；result.json 是否合法 JSON 且含 output_contract 全字段与 case_id；status 是否与校验结果一致。
 
 ## 异常处理
 
