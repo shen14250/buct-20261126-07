@@ -16,6 +16,11 @@
     "comparison": "三组均值比较",
     "evidence": "结果描述：三组间差异检验"
   },
+  "verification_example": {
+    "check": "三部分齐全",
+    "status": "pass",
+    "note": "实验设计、统计方法、伦理声明均已写出"
+  },
   "result_fields": {
     "case_id": "<from /input/case.json>",
     "status": "success | partial | failed",
@@ -24,6 +29,7 @@
     "inference_map": [{"item": "", "inferred": "", "basis": "", "needs_confirmation": true}],
     "unconfirmed": [{"item": "", "reason": "", "suggested_source": ""}],
     "statistical_tests": [{"test": "", "comparison": "", "evidence": ""}],
+    "verification": [{"check": "", "status": "pass|fail", "note": ""}],
     "sources": [],
     "uncertainty": [],
     "change_log": []
